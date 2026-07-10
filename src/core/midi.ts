@@ -10,6 +10,10 @@ const u16be = (n: number) => [(n >>> 8) & 0xff, n & 0xff];
  * framing, VLQ delta times, tempo meta, channel-0 note events, end-of-track.
  */
 export function encodeMidi(grid: Grid): Uint8Array {
+  // tempo meta is a 3-byte field; below 4 BPM it overflows, and 0 is invalid
+  if (!Number.isFinite(grid.tempo) || grid.tempo < 4 || grid.tempo > 1000) {
+    throw new Error(`tempo out of range: ${grid.tempo}`);
+  }
   const track: number[] = [];
 
   const usPerQuarter = Math.round(60_000_000 / grid.tempo);

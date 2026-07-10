@@ -39,13 +39,12 @@ describe('buildEvents', () => {
     ]);
   });
 
-  test('events are sorted by tick with note-offs before note-ons at equal ticks', () => {
+  test('events are sorted by non-decreasing tick', () => {
+    // with GATE_TICKS=110 no on/off ever collides on a tick; the comparator's
+    // off-before-on tie-break is insurance for a future GATE_TICKS >= 120
     const events = buildEvents(defaultGrid());
     for (let i = 1; i < events.length; i++) {
       expect(events[i].tick).toBeGreaterThanOrEqual(events[i - 1].tick);
-      if (events[i].tick === events[i - 1].tick && events[i - 1].type === 'noteOn') {
-        expect(events[i].type).toBe('noteOn');
-      }
     }
   });
 

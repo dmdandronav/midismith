@@ -1,4 +1,4 @@
-import { PPQ, STEPS, buildEvents, patternTicks, type Grid } from '../core/events';
+import { GATE_TICKS, PPQ, STEPS, buildEvents, patternTicks, type Grid } from '../core/events';
 
 interface LoopWindow {
   start: number;
@@ -24,16 +24,19 @@ export class Player {
     this.stop();
     const ctx = new AudioContext();
     this.ctx = ctx;
+    if (ctx.state !== 'running') void ctx.resume();
     this.nextLoopStart = ctx.currentTime + 0.08;
 
     const scheduleLoop = () => {
       const grid = getGrid();
       const secPerTick = 60 / (grid.tempo * PPQ);
       const duration = patternTicks() * secPerTick;
-      const start = this.nextLoopStart;
+      // skip stale windows (throttled background timers) instead of replaying them
+      const start = Math.max(this.nextLoopStart, ctx.currentTime + 0.05);
+      this.nextLoopStart = start;
       for (const event of buildEvents(grid)) {
         if (event.type !== 'noteOn') continue;
-        this.scheduleVoice(ctx, event.note, start + event.tick * secPerTick, 110 * secPerTick);
+        this.scheduleVoice(ctx, event.note, start + event.tick * secPerTick, GATE_TICKS * secPerTick);
       }
       this.loops.push({ start, duration });
       if (this.loops.length > 4) this.loops.shift();

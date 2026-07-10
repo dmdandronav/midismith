@@ -82,4 +82,11 @@ describe('keystone: midi-file reference parser round-trip', () => {
   test('encoding is deterministic', () => {
     expect(encodeMidi(defaultGrid())).toEqual(encodeMidi(defaultGrid()));
   });
+
+  test('rejects tempos the 3-byte meta field cannot represent', () => {
+    const grid = emptyGrid();
+    for (const tempo of [0, 3, -10, Infinity, NaN]) {
+      expect(() => encodeMidi({ ...grid, tempo })).toThrow(/tempo out of range/);
+    }
+  });
 });

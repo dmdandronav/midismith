@@ -39,9 +39,8 @@ export function defaultGrid(): Grid {
     [12, 0], [8, 1], [5, 2], [0, 3], [5, 4], [8, 5], [12, 6], [8, 7],
     [10, 8], [7, 9], [3, 10], [0, 11], [3, 12], [7, 13], [10, 14], [5, 15],
   ];
-  const cells = grid.cells.map((row) => [...row]);
-  for (const [row, step] of phrase) cells[row][step] = true;
-  return { ...grid, cells };
+  for (const [row, step] of phrase) grid.cells[row][step] = true;
+  return grid;
 }
 
 /**
