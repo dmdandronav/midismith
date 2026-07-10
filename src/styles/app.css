@@ -4,7 +4,9 @@
 
 body {
   margin: 0;
-  background: var(--color-surface);
+  background:
+    linear-gradient(oklch(22% 0.015 270 / 0.035) 1px, transparent 1px) 0 0 / 100% 28px,
+    var(--color-surface);
   color: var(--color-ink);
   font-family: var(--font-mono);
   font-size: var(--text-base);
@@ -15,14 +17,18 @@ body {
   max-width: 64rem;
   margin: 0 auto;
   padding: var(--space-gutter);
+  display: grid;
+  gap: 1.1rem;
 }
+
+/* ── masthead ─────────────────────────────────────────── */
 
 .masthead {
   display: flex;
   align-items: baseline;
   gap: 1rem;
   flex-wrap: wrap;
-  border-bottom: 2px solid var(--color-line);
+  border-bottom: 2px solid var(--color-ink);
   padding-bottom: 0.75rem;
 }
 
@@ -31,11 +37,217 @@ body {
   font-family: var(--font-display);
   font-size: var(--text-wordmark);
   font-weight: 400;
-  letter-spacing: 0.01em;
+}
+
+.wordmark::after {
+  content: '♩';
+  color: var(--color-accent);
+  margin-left: 0.35rem;
+  font-size: 0.6em;
+  vertical-align: 0.35em;
 }
 
 .tagline {
   margin: 0;
   color: var(--color-ink-soft);
   font-size: 0.8rem;
+}
+
+.panel {
+  background: var(--color-panel);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
+  padding: 1rem;
+}
+
+/* ── transport ────────────────────────────────────────── */
+
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.transport button {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-line);
+  background: var(--color-panel);
+  color: var(--color-ink);
+  padding: 0.5rem 0.9rem;
+  cursor: pointer;
+  transition:
+    background var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.transport button:hover {
+  border-color: var(--color-accent);
+}
+
+.transport button:active {
+  transform: translateY(1px);
+}
+
+.transport button:focus-visible,
+.hole:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.play {
+  min-width: 6.5rem;
+  font-weight: 500;
+}
+
+.play[aria-pressed='true'] {
+  background: var(--color-ink);
+  color: var(--color-panel);
+  border-color: var(--color-ink);
+}
+
+.tempo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.control-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-ink-soft);
+}
+
+.tempo input[type='range'] {
+  accent-color: var(--color-accent);
+  width: clamp(7rem, 16vw, 12rem);
+}
+
+.readout {
+  font-size: 0.85rem;
+  min-width: 4.6rem;
+}
+
+.transport-actions {
+  display: flex;
+  gap: 0.35rem;
+  margin-left: auto;
+}
+
+.ghost {
+  opacity: 0.85;
+}
+
+.export {
+  background: var(--color-accent) !important;
+  color: oklch(99% 0.004 90) !important;
+  border-color: var(--color-accent) !important;
+  font-weight: 500;
+}
+
+.byte-readout {
+  width: 100%;
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--color-ink-soft);
+}
+
+.byte-readout code {
+  background: var(--color-accent-soft);
+  padding: 0.05rem 0.35rem;
+  border-radius: 4px;
+}
+
+/* ── piano roll ───────────────────────────────────────── */
+
+.roll {
+  display: grid;
+  gap: 2px;
+  overflow-x: auto;
+}
+
+.roll-row {
+  display: grid;
+  grid-template-columns: 3.2rem repeat(16, minmax(1.7rem, 1fr));
+  gap: 2px;
+  align-items: stretch;
+}
+
+.roll-row.black-row {
+  background: oklch(22% 0.015 270 / 0.04);
+  border-radius: 4px;
+}
+
+.key {
+  font-size: 0.68rem;
+  align-self: center;
+  padding: 0.15rem 0.45rem;
+  border-radius: 3px;
+  justify-self: start;
+}
+
+.key-white {
+  background: var(--color-panel);
+  border: 1px solid var(--color-line);
+}
+
+.key-black {
+  background: var(--color-key-black);
+  color: oklch(96% 0.01 90);
+}
+
+.hole {
+  min-height: 1.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-line);
+  background: var(--color-panel);
+  cursor: pointer;
+  padding: 0;
+  transition:
+    background var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.hole.bar {
+  border-left: 2px solid oklch(70% 0.02 90);
+}
+
+.hole:hover {
+  border-color: var(--color-note);
+  transform: scale(1.05);
+}
+
+.hole.punched {
+  background: var(--color-note);
+  border-color: var(--color-note);
+  box-shadow: inset 0 2px 4px oklch(30% 0.1 80 / 0.5);
+}
+
+.hole.lit {
+  border-color: var(--color-ink);
+}
+
+.hole.punched.lit {
+  filter: brightness(1.2);
+}
+
+/* ── colophon ─────────────────────────────────────────── */
+
+.colophon p {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: 0.85rem;
+  max-width: 60ch;
+}
+
+@media (max-width: 640px) {
+  .transport-actions {
+    margin-left: 0;
+  }
 }
